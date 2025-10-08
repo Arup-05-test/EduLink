@@ -14,6 +14,7 @@ const generateToken = (userId) => {
 exports.signup = async (req, res) => {
   try {
     const { name, email, password, phone_number, dob, gender } = req.body;
+    // console.log(typeof User.findOne); // should log: function
 
     // Check if user already exists
     const existingUser = await User.findOne({ email });

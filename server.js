@@ -3,6 +3,10 @@ const dotenv = require('dotenv');
 const cors = require('cors');
 const connectDB = require('./src/config/db');
 const authRoutes = require('./src/routes/authRoutes');
+const postRoutes = require('./src/routes/postRoutes');
+const jobRoutes = require('./src/routes/jobRoutes');
+const courseRoutes = require('./src/routes/courseRoutes');
+const profileRoutes = require('./src/routes/profileRoutes');
 
 
 // Load environment variables
@@ -24,6 +28,10 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/posts', postRoutes);
+app.use('/api/jobs', jobRoutes);
+app.use('/api/courses', courseRoutes);
+app.use('/api/profile', profileRoutes); 
 
 // Simple Error Handling Middleware
 app.use((err, req, res, next) => {
@@ -37,6 +45,6 @@ app.use((err, req, res, next) => {
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0',() => {
   console.log(`🚀 Server running in ${process.env.NODE_ENV} mode on port ${PORT}`);
 });
